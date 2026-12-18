@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+  Booking page for Educator Insurance Wealth Advocates (the /insurance landing page).
+  Shows the EIWA logo and embeds the HubSpot scheduling page
+  meetings-na2.hubspot.com/clientsupport/eiwa (Client Support calendar).
+  Reached through /book/team/ when the link carries utm_campaign=insurance.
+  Query strings (utm_*, firstname, lastname, email) are passed to the scheduler.
+-->
+<title>Schedule a Call · Educator Insurance Wealth Advocates</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ec;color:#142b46;
+font-family:Inter,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.5}
+.top{background:#ffffff;border-bottom:3px solid #bb9644;padding:18px 16px;text-align:center}
+.top img{display:block;margin:0 auto;width:100%;max-width:360px;height:auto}
+main{max-width:980px;margin:0 auto;padding:28px 16px 8px}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:28px;
+margin:0 0 6px;text-align:center}
+.sub{margin:0 0 20px;text-align:center;color:#3d4f66;font-size:16px}
+.card{background:#ffffff;border:1px solid #d4cfc4;border-radius:10px;padding:8px;min-height:640px}
+.fallback{text-align:center;font-size:14px;color:#3d4f66;margin:14px 0 0}
+a{color:#142b46;font-weight:600}
+footer{max-width:980px;margin:0 auto;padding:18px 16px 36px;font-size:12.5px;color:#55627a}
+footer p{margin:0 0 8px}
+@media (max-width:560px){h1{font-size:23px}main{padding-top:20px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <img src="eiwa-logo.png" width="900" height="250" alt="Educator Insurance Wealth Advocates">
+</div>
+<main>
+  <h1>Schedule a call</h1>
+  <p class="sub">Pick a time that works for you. We'll call or meet by video.</p>
+  <div class="card">
+    <div class="meetings-iframe-container" id="eiwa-meet"></div>
+  </div>
+  <p class="fallback">Calendar not loading? <a id="eiwa-direct" href="https://meetings-na2.hubspot.com/clientsupport/eiwa">Open the scheduler in a new page</a>.</p>
+</main>
+<footer>
+  <p>Insurance products and services are offered through Educator Insurance Wealth Advocates, a licensed insurance agency and fictitious name (d/b/a) of MRB Capital Group, LLC, Florida agency license A155937. Insurance products are not offered in every state; availability depends on our licensing. Advisory services are offered through MRB Capital Group, LLC, a state-registered investment adviser. Registration does not imply a certain level of skill or training.</p>
+</footer>
+<script>
+(function () {
+  var BASE = "https://meetings-na2.hubspot.com/clientsupport/eiwa";
+  var q = (location.search || "").replace(/^\?/, "");
+  var box = document.getElementById("eiwa-meet");
+  box.setAttribute("data-src", BASE + "?embed=true" + (q ? "&" + q : ""));
+  document.getElementById("eiwa-direct").href = BASE + (q ? "?" + q : "");
+  var s = document.createElement("script");
+  s.type = "text/javascript";
+  s.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
