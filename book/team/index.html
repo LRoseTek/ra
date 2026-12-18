@@ -10,8 +10,9 @@
   destination.
   Destinations as of Dec 17, 2026 (both on the Client Support calendar):
     DEST            "Meet with MRB Capital Group" (advisory pages)
-    DEST_INSURANCE  "Meet with Educator Insurance Wealth Advocates", used when
-                    the link carries utm_campaign=insurance (the /insurance page)
+    DEST_INSURANCE  our own EIWA-branded page /book/eiwa/, which embeds the
+                    "Meet with Educator Insurance Wealth Advocates" scheduler;
+                    used when the link carries utm_campaign=insurance
 -->
 <title>Schedule a Call · MRB Capital Group</title>
 <meta name="robots" content="noindex,nofollow">
@@ -19,7 +20,7 @@
 <noscript><meta http-equiv="refresh" content="0;url=https://meetings-na2.hubspot.com/clientsupport"></noscript>
 <script>
 var DEST = "https://meetings-na2.hubspot.com/clientsupport";
-var DEST_INSURANCE = "https://meetings-na2.hubspot.com/clientsupport/eiwa";
+var DEST_INSURANCE = "https://risk.mrb-capital-group.com/book/eiwa/";
 var q = location.search || "";
 var dest = /[?&]utm_campaign=insurance(&|$)/.test(q) ? DEST_INSURANCE : DEST;
 location.replace(dest + q);
