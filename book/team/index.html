@@ -5,18 +5,24 @@
 <!--
   Neutral booking link for the website landing pages (/insurance, /business-owners,
   /retirees). The pages link here, never to a person's calendar, so this ADDRESS
-  must not change. To route bookings somewhere else (Client Support, a team
-  calendar), edit only the DEST line below. Query strings (utm_*, firstname,
-  email) are passed through to the destination.
-  Destination as of Dec 2026: Anthony Smith's HubSpot meetings link (temporary).
+  must not change. To route bookings somewhere else, edit only the DEST lines
+  below. Query strings (utm_*, firstname, email) are passed through to the
+  destination.
+  Destinations as of Dec 17, 2026 (both on the Client Support calendar):
+    DEST            "Meet with MRB Capital Group" (advisory pages)
+    DEST_INSURANCE  "Meet with Educator Insurance Wealth Advocates", used when
+                    the link carries utm_campaign=insurance (the /insurance page)
 -->
 <title>Schedule a Call · MRB Capital Group</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<noscript><meta http-equiv="refresh" content="0;url=https://meetings-na2.hubspot.com/anthony-smith"></noscript>
+<noscript><meta http-equiv="refresh" content="0;url=https://meetings-na2.hubspot.com/clientsupport"></noscript>
 <script>
-var DEST = "https://meetings-na2.hubspot.com/anthony-smith";
-location.replace(DEST + (location.search || ""));
+var DEST = "https://meetings-na2.hubspot.com/clientsupport";
+var DEST_INSURANCE = "https://meetings-na2.hubspot.com/clientsupport/eiwa";
+var q = location.search || "";
+var dest = /[?&]utm_campaign=insurance(&|$)/.test(q) ? DEST_INSURANCE : DEST;
+location.replace(dest + q);
 </script>
 <style>
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
@@ -30,7 +36,7 @@ p{margin:0 0 12px;line-height:1.5}
 <body>
 <div class="c">
   <p>Taking you to our calendar&hellip;</p>
-  <p class="m">If nothing happens, <a href="https://meetings-na2.hubspot.com/anthony-smith">continue to schedule a call</a>.</p>
+  <p class="m">If nothing happens, <a href="https://meetings-na2.hubspot.com/clientsupport">continue to schedule a call</a>.</p>
 </div>
 </body>
 </html>
